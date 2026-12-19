@@ -1,6 +1,5 @@
 package in.co.autowiringbyConstructor;
 
-
 public class Order {
 
 	private Payment payment;
@@ -19,6 +18,12 @@ public class Order {
 	}
 
 	public void setInventory(Inventory inventory) {
+		this.inventory = inventory;
+	}
+
+	//constructor
+	public Order(Payment payment, Inventory inventory) {
+		this.payment = payment;
 		this.inventory = inventory;
 	}
 

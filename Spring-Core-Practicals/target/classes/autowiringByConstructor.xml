@@ -5,11 +5,11 @@
 
 
 	<bean id="payment" class="in.co.autowiringbyConstructor.Payment">
-		<property name="balance" value="5000" />
+		<constructor-arg name="balance" value="5000" />
 	</bean>
 
 	<bean id="inventory" class="in.co.autowiringbyConstructor.Inventory">
-		<property name="bookStock" value="25" />
+		<constructor-arg name="bookStock" value="25" />
 	</bean>
 
 	<bean id="order" class="in.co.autowiringbyConstructor.Order"

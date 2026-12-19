@@ -12,6 +12,11 @@ public class Payment {
 		this.balance = balance;
 	}
 
+	//constructor
+	public Payment(double balance) {
+		this.balance = balance;
+	}
+
 	public double pay(double amt) {
 
 		if (amt > this.balance) {

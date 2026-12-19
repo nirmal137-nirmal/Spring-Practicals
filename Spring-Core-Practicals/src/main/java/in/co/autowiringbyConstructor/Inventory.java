@@ -11,7 +11,14 @@ public class Inventory {
 	public void setBookStock(int bookStock) {
 		this.bookStock = bookStock;
 	}
-
+	
+	
+	
+   //constructor
+	public Inventory(int bookStock) {
+		this.bookStock = bookStock;
+	}
+	
 	public int sold(int items) {
 
 		if (items > this.bookStock) {
@@ -23,4 +30,5 @@ public class Inventory {
 		return this.bookStock;
 	}
 
+	
 }

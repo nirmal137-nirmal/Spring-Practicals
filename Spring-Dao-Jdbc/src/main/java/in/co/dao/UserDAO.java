@@ -1,5 +1,8 @@
 package in.co.dao;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import javax.sql.DataSource;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -7,6 +10,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
 import in.co.dto.UserDto;
+import mapper.UserMapper;
 
 @Repository
 public class UserDAO {
@@ -37,7 +41,6 @@ public class UserDAO {
 	}
 
 	public void update(UserDto dto) {
-
 		String sql = "update st_user set first_name = ?, last_Name = ?, login = ?, password = ? where id = ?";
 
 		int i = jdbcTemplate.update(sql, dto.getFirstName(), dto.getLastName(), dto.getLogin(), dto.getPassword(),
@@ -53,6 +56,64 @@ public class UserDAO {
 		int i = jdbcTemplate.update(sql, id);
 
 		System.out.println("record delete row affected: " + i);
+	}
+
+	public UserDto findbyPk(int id) {
+
+		String sql = "select * from st_user where id = ?";
+
+		Object[] param = { id };
+
+		UserDto dto = jdbcTemplate.queryForObject(sql, param, new UserMapper());
+
+		return dto;
+	}
+
+	public UserDto findbyLogin(String login) {
+
+		String sql = "select * from st_user where login = ?";
+
+		Object[] param = { login };
+
+		UserDto dto = jdbcTemplate.queryForObject(sql, param, new UserMapper());
+
+		return dto;
+
+	}
+
+	public UserDto authenticate(String login, String password) {
+
+		String sql = "select * from st_user where login = ? and password = ?";
+
+		Object[] param = { login, password };
+
+		UserDto dto = jdbcTemplate.queryForObject(sql, param, new UserMapper());
+
+		return dto;
+
+	}
+
+	public List<UserDto> search(UserDto dto, int pageNo, int pageSize) {
+
+		List<UserDto> list = new ArrayList<UserDto>();
+
+		StringBuffer sql = new StringBuffer("select * from st_user where 1=1");
+
+		if (dto != null) {
+			if (dto.getFirstName() != null && dto.getFirstName().length() > 0) {
+				sql.append(" and first_name like '" + dto.getFirstName() + "'%");
+			}
+		}
+
+		if (pageSize > 0) {
+			int index = (pageNo - 1) * pageSize;
+			sql.append(" limit " + index + ", " + pageSize);
+		}
+
+		list = jdbcTemplate.query(sql.toString(), new UserMapper());
+
+		return list;
+
 	}
 
 }
